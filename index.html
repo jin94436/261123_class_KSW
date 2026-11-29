@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="저희 두 사람의 결혼식에 초대합니다.">
+  <meta name="theme-color" content="#fbfbfa">
+  <title>결혼식에 초대합니다</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 이름, 날짜, 장소 등의 내용은 js/config.js 에서 수정합니다. -->
+  <main class="invitation">
+
+    <!-- 1. 표지 -->
+    <header class="hero">
+      <div class="hero-knot">
+        <!-- 청실홍실 -->
+        <svg class="threads" viewBox="0 0 400 520" fill="none" aria-hidden="true">
+          <path class="thread red" pathLength="1" d="M372 -10 C372 100 200 60 200 140 Q168 170 200 200 Q232 230 200 260 Q168 290 200 320 Q224 342 200 364 C120 290 60 400 130 408 C166 412 186 384 200 364 C222 400 238 430 232 500"/>
+          <path class="thread halo blue-halo" pathLength="1" d="M200 140 Q232 170 200 200 Q168 230 200 260 Q232 290 200 320 Q176 342 200 364"/>
+          <path class="thread blue" pathLength="1" d="M28 -10 C28 100 200 60 200 140 Q232 170 200 200 Q168 230 200 260 Q232 290 200 320 Q176 342 200 364 C280 290 340 400 270 408 C234 412 214 384 200 364 C178 400 162 430 168 500"/>
+          <!-- 엇갈려 엮이도록 붉은 실을 위로 올리는 부분 -->
+          <g class="over">
+            <path class="halo" d="M191.8 191 Q195.2 195.5 200 200 Q204.8 204.5 208.2 209 M191.8 311 Q195.2 315.5 200 320 Q203.6 323.3 206.2 327"/>
+            <path class="red" d="M186.6 182 Q190.4 191 200 200 Q209.6 209 213.4 218 M186.6 302 Q190.4 311 200 320 Q207.2 326.6 210.1 333.2"/>
+            <circle class="knot" cx="200" cy="364" r="8"/>
+          </g>
+        </svg>
+
+        <h1 class="names">
+          <span class="name" data-bind="groom.name"></span>
+          <span class="visually-hidden">그리고</span>
+          <span class="name" data-bind="bride.name"></span>
+        </h1>
+      </div>
+
+      <div class="hero-info">
+        <p class="hero-date" data-bind="dateText"></p>
+        <p data-bind="timeText"></p>
+        <p data-bind="venue.fullName"></p>
+      </div>
+    </header>
+
+    <!-- 2. 인사말 -->
+    <section class="section" aria-labelledby="greeting-title">
+      <h2 id="greeting-title" data-bind="greeting.title"></h2>
+      <p class="greeting-text" data-bind="greeting.text"></p>
+      <dl class="families">
+        <div>
+          <dt><span data-bind="groom.parents"></span>의 <span data-bind="groom.relation"></span></dt>
+          <dd class="groom" data-bind="groom.name"></dd>
+        </div>
+        <div>
+          <dt><span data-bind="bride.parents"></span>의 <span data-bind="bride.relation"></span></dt>
+          <dd class="bride" data-bind="bride.name"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 3. 예식일 -->
+    <section class="section section-date" aria-labelledby="date-title">
+      <h2 id="date-title" data-bind="monthText"></h2>
+      <table class="calendar">
+        <thead>
+          <tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr>
+        </thead>
+        <tbody id="calendar-body"></tbody>
+      </table>
+      <p class="dday" id="dday"></p>
+    </section>
+
+    <!-- 4. 사진 (config.js 의 photos 가 비어 있으면 숨겨집니다) -->
+    <section class="section" id="gallery-section" aria-labelledby="gallery-title" hidden>
+      <h2 id="gallery-title">우리의 순간</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- 5. 오시는 길 -->
+    <section class="section" aria-labelledby="location-title">
+      <h2 id="location-title">오시는 길</h2>
+      <p class="venue-name" data-bind="venue.fullName"></p>
+      <p class="venue-address" data-bind="venue.address"></p>
+      <div class="buttons">
+        <a class="button" id="naver-map" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="button" id="kakao-map" target="_blank" rel="noopener">카카오맵</a>
+        <button class="button" id="copy-address" type="button">주소 복사</button>
+      </div>
+      <dl class="transport" id="transport"></dl>
+    </section>
+
+    <!-- 6. 연락하기 -->
+    <section class="section section-tint" aria-labelledby="contact-title">
+      <h2 id="contact-title">축하 전하기</h2>
+      <ul class="contacts" id="contacts"></ul>
+    </section>
+
+    <!-- 7. 마음 전하실 곳 -->
+    <section class="section" aria-labelledby="account-title">
+      <h2 id="account-title">마음 전하실 곳</h2>
+      <p class="account-note">참석이 어려우신 분들을 위해 계좌번호를 안내드립니다.<br>전해주시는 마음 소중히 간직하겠습니다.</p>
+      <div id="accounts"></div>
+    </section>
+
+    <footer class="footer">
+      <p>귀한 걸음 하시어<br>저희의 첫날을 함께해 주세요.</p>
+      <button class="button button-fill" id="share" type="button">청첩장 공유하기</button>
+    </footer>
+  </main>
+
+  <!-- 사진 크게 보기 -->
+  <dialog class="lightbox" id="lightbox" aria-label="사진 크게 보기">
+    <img id="lightbox-image" alt="">
+    <button type="button" id="lightbox-close">닫기</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
